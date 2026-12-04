@@ -394,7 +394,7 @@ int main(int argc, char **argv) {
 			char *end;
 			errno = 0;
 			g_bytes_total = strtoull(optarg, &end, 10);
-			if (errno != 0 || *end != '\0') {
+			if (errno != 0 || *end != '\0' || optarg[0] == '-') {
 				fprintf(stderr, "invalid size: %s\n",
 				    optarg);
 				return EXIT_FAILURE;
