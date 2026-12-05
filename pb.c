@@ -14,6 +14,7 @@
 
 #include <errno.h>
 #include <limits.h>
+#include <math.h>
 #include <sys/ioctl.h>
 #include <pthread.h>
 #include <signal.h>
@@ -264,7 +265,7 @@ static void render_progress() {
 	#elif defined(__GNUC__) && defined(__SIZEOF_INT128__)
 	unsigned long long pct_copied = ((__uint128_t)cur_copied * 100) / total;
 	#else
-	unsigned long long pct_copied = (cur_copied * 100) / total;
+	unsigned long long pct_copied = 100 - (unsigned long long)ceil((double)(total - cur_copied) / total * 100);
 	#endif
 
 	// calculate speed
